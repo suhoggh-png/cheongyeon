@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>청연 靑緣</title>
+<meta name="description" content="청연은 서리 내린 새벽 손으로 고른 배만을 담는 한국 배 아틀리에입니다. 첫서리 배 에이드, 청연 백차 블렌드, 금빛 배숙 리저브.">
+<meta name="build" content="v4-android-perf-20261215">
+<meta name="theme-color" content="#071f3f">
+<link rel="preload" as="image" href="assets/hero-orchard-900.webp" media="(max-width: 760px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/hero-orchard.webp" media="(min-width: 761px)" fetchpriority="high">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="is-loading">
+
+<!-- loader -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <div class="loader__ring" aria-hidden="true"><i></i></div>
+    <span class="loader__han"><span>靑緣</span></span>
+    <p class="loader__ko">Cheongyeon Atelier</p>
+    <div class="loader__bar"><span></span></div>
+    <div class="loader__count"><span>Korean Pear Atelier</span><span><b id="loaderCount">000</b> / 100</span></div>
+  </div>
+</div>
+
+<!-- cursor -->
+<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__label" id="cursorLabel">view</span></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<!-- nav -->
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="청연 홈">
+    <span class="brand__han">靑緣</span>
+    <span class="brand__ko">Cheongyeon</span>
+  </a>
+  <nav class="nav__links" aria-label="주요 메뉴">
+    <a href="#atelier">아틀리에</a>
+    <a href="#harvest">수확</a>
+    <a href="#collection">컬렉션</a>
+    <a href="#visit">방문</a>
+  </nav>
+  <div class="nav__actions">
+    <button class="sound" type="button" id="soundToggle" aria-pressed="false" aria-label="앰비언트 사운드 켜기" data-magnet>
+      <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="sound__label"><span>Sound</span><b id="soundState">Off</b></span>
+    </button>
+    <button class="btn" type="button" data-open-modal data-cursor="문의" data-magnet>
+      <span>예약 / 문의</span>
+    </button>
+    <button class="menu-btn" type="button" id="menuOpen" aria-expanded="false" aria-controls="menu" data-magnet>
+      <span class="menu-btn__bars" aria-hidden="true"><i></i><i></i></span>
+      <span class="menu-btn__label">Menu</span>
+    </button>
+  </div>
+</header>
+
+<!-- fullscreen menu -->
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu__fx" aria-hidden="true"></div>
+  <div class="menu__top">
+    <a class="brand" href="#top" data-menu-link>
+      <span class="brand__han">靑緣</span>
+      <span class="brand__ko">Cheongyeon</span>
+    </a>
+    <button class="menu__close" type="button" id="menuClose">
+      <span>Close</span>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 2l12 12M14 2L2 14"/></svg>
+    </button>
+  </div>
+  <nav class="menu__nav" aria-label="전체 메뉴">
+    <div class="menu__item" data-preview="0">
+      <a class="menu__link" href="#atelier" data-menu-link>
+        <span class="menu__link-num">01</span>
+        <span class="menu__link-body">
+          <span class="menu__link-txt">아틀리에</span>
+          <span class="menu__link-en">The Atelier</span>
+        </span>
+      </a>
+    </div>
+    <div class="menu__item" data-preview="1">
+      <a class="menu__link" href="#harvest" data-menu-link>
+        <span class="menu__link-num">02</span>
+        <span class="menu__link-body">
+          <span class="menu__link-txt">수확의 기록</span>
+          <span class="menu__link-en">Harvest Notes</span>
+        </span>
+      </a>
+    </div>
+    <div class="menu__item" data-preview="2">
+      <a class="menu__link" href="#collection" data-menu-link>
+        <span class="menu__link-num">03</span>
+        <span class="menu__link-body">
+          <span class="menu__link-txt">컬렉션</span>
+          <span class="menu__link-en">Collection</span>
+        </span>
+      </a>
+    </div>
+    <div class="menu__item" data-preview="3">
+      <a class="menu__link" href="#visit" data-menu-link>
+        <span class="menu__link-num">04</span>
+        <span class="menu__link-body">
+          <span class="menu__link-txt">방문 예약</span>
+          <span class="menu__link-en">Visit</span>
+        </span>
+      </a>
+    </div>
+  </nav>
+
+  <div class="menu__preview" aria-hidden="true">
+    <img src="assets/orchard-mist-800.webp" alt="" class="is-on" loading="lazy" decoding="async">
+    <img src="assets/hero-orchard-900.webp" alt="" loading="lazy" decoding="async">
+    <img src="assets/prod-aide-600.webp" alt="" loading="lazy" decoding="async">
+    <img src="assets/prod-tea-600.webp" alt="" loading="lazy" decoding="async">
+  </div>
+  <div class="menu__foot">
+    <span>Cheongyeon · Korean Pear Atelier · 2026</span>
+    <span>푸른 하늘 아래, 가장 맑은 배</span>
+    <button type="button" data-open-modal>예약 / 문의</button>
+  </div>
+</div>
+
+<main id="top">
+
+  <!-- hero -->
+  <section class="hero" data-nav="light" aria-label="청연 소개">
+    <div class="hero__frame" id="heroFrame">
+      <div class="hero__media">
+        <picture>
+          <source media="(max-width: 760px)" srcset="assets/hero-orchard-900.webp">
+          <img src="assets/hero-orchard.webp" alt="푸른 하늘 아래 황금빛 배가 달린 배나무 가지" width="1672" height="941" fetchpriority="high" decoding="async">
+        </picture>
+      </div>
+      <div class="hero__shade"></div>
+      <canvas class="fx" id="heroFx" aria-hidden="true"></canvas>
+    </div>
+    <p class="hero__votext" aria-hidden="true">Cheongyeon Atelier — Since 2026</p>
+
+    <div class="hero__inner">
+      <div class="hero__grid">
+        <p class="hero__eyebrow">Korean Pear Atelier · 2026 Season</p>
+        <h1 class="hero__title">
+          <span class="line"><span data-split>푸른 하늘 아래,</span></span>
+          <span class="line"><span data-split>가장 맑은 배</span></span>
+        </h1>
+        <p class="hero__en" data-split="words">the clearest pear of the season</p>
+        <p class="hero__lead">
+          서리 내린 새벽, 나무에서 직접 고른 배만을 병에 담습니다.
+          <strong>청연</strong>은 계절의 빛을 옮겨 두는 작은 아틀리에입니다.
+        </p>
+        <div class="hero__cta">
+          <a class="btn" href="#collection" data-cursor="보기" data-magnet><span>컬렉션 보기</span></a>
+          <a class="link-underline" href="#atelier">아틀리에 이야기</a>
+        </div>
+      </div>
+      <div class="hero__scroll" aria-hidden="true">
+        <i></i>
+        <span>Scroll</span>
+      </div>
+    </div>
+    <p class="hero__meta" aria-hidden="true">Atelier No. 01 — Est. 2026</p>
+  </section>
+
+  <!-- marquee -->
+  <div class="marquee" data-nav="dark" aria-hidden="true">
+    <div class="marquee__inner" id="marquee">
+      <div class="marquee__group">
+        <span class="marquee__item">청연 <span class="em">Cheongyeon</span> <span class="marquee__dot"></span></span>
+        <span class="marquee__item">푸른 인연 <span class="marquee__dot"></span></span>
+        <span class="marquee__item">손으로 고른 배 <span class="marquee__dot"></span></span>
+        <span class="marquee__item">2026 수확 시즌 <span class="marquee__dot"></span></span>
+        <span class="marquee__item">서리 내린 새벽의 맛 <span class="marquee__dot"></span></span>
+      </div>
+      <div class="marquee__group">
+        <span class="marquee__item">청연 <span class="em">Cheongyeon</span> <span class="marquee__dot"></span></span>
+        <span class="marquee__item">푸른 인연 <span class="marquee__dot"></span></span>
+        <span class="marquee__item">손으로 고른 배 <span class="marquee__dot"></span></span>
+        <span class="marquee__item">2026 수확 시즌 <span class="marquee__dot"></span></span>
+        <span class="marquee__item">서리 내린 새벽의 맛 <span class="marquee__dot"></span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- story -->
+  <section class="story" id="atelier" data-nav="dark" aria-labelledby="storyTitle">
+    <div class="wrap">
+      <div class="story__grid">
+        <div class="story__copy">
+          <span class="label">01 — 아틀리에</span>
+          <h2 id="storyTitle" data-lines>
+            <span class="line"><span data-split>서두르지 않는</span></span>
+            <span class="line"><span data-split>수확의 <em class="em">시간</em></span></span>
+          </h2>
+          <div class="story__body" data-reveal>
+            <p>청연은 배가 익는 속도를 믿습니다. 이른 봄 꽃이 피고, 여름의 햇빛을 통째로 머금고, 서리가 내리기 직전 가장 단단해지는 순간까지 — 우리는 그 시간을 재촉하지 않습니다.</p>
+            <p>수확은 늘 새벽에 시작됩니다. 안개가 걷히기 전, 나무 한 그루씩 손으로 만져 보며 결을 확인하고, 그날 가장 좋은 열 개만을 고릅니다. 남은 배는 내일의 술이 되고, 내일의 차가 됩니다.</p>
+          </div>
+          <p class="story__sign" data-reveal><b>靑緣</b> 청연 아틀리에의 기록</p>
+        </div>
+
+        <figure class="story__media" data-reveal>
+          <img src="assets/orchard-mist.webp" srcset="assets/orchard-mist-800.webp 800w, assets/orchard-mist.webp 1500w" sizes="(max-width: 1099px) 100vw, 44vw" alt="새벽 안개가 내려앉은 배 과수원" width="1500" height="844" loading="lazy" decoding="async">
+          <figcaption class="story__cap">
+            <span>새벽 5시 20분, 안개가 먼저 도착합니다</span>
+            <span>Fig. 01</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="story__stats">
+        <div class="stat" data-reveal>
+          <p class="stat__num">05:20</p>
+          <p class="stat__label">새벽 수확</p>
+        </div>
+        <div class="stat" data-reveal>
+          <p class="stat__num"><span data-count="12.5" data-decimals="1">0.0</span><sup>°Bx</sup></p>
+          <p class="stat__label">최소 당도 기준</p>
+        </div>
+        <div class="stat" data-reveal>
+          <p class="stat__num"><span data-count="21">0</span><sup>일</sup></p>
+          <p class="stat__label">저온 숙성</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- harvest -->
+  <section class="harvest" id="harvest" data-nav="light" aria-labelledby="harvestTitle">
+    <div class="harvest__tones" aria-hidden="true">
+      <i class="harvest__tone is-on"></i>
+      <i class="harvest__tone"></i>
+      <i class="harvest__tone"></i>
+    </div>
+    <div class="harvest__aura" aria-hidden="true"></div>
+
+    <div class="wrap">
+      <div class="harvest__head">
+        <div class="harvest__head-l">
+          <span class="label label--light">02 — 수확</span>
+          <h2 id="harvestTitle">세 번의 손길</h2>
+        </div>
+        <div class="harvest__clock" aria-hidden="true">
+          <span class="harvest__clock-time"><b id="harvestTime">04:30</b></span>
+          <span class="harvest__clock-label"><b id="harvestLabel">여명 · first light</b></span>
+        </div>
+        <p class="harvest__note">한 병의 배 음료가 되기까지, 우리는 세 번 멈춥니다. 따는 순간, 고르는 순간, 그리고 식히는 순간.</p>
+      </div>
+    </div>
+
+    <div class="harvest__viewport">
+      <div class="harvest__track" id="harvestTrack">
+        <article class="panel" data-tone="0">
+          <div class="panel__body">
+            <p class="panel__phase"><b>04:30</b> 여명</p>
+            <p class="panel__no">01</p>
+            <h3 class="panel__title">새벽의<br>이슬</h3>
+            <p class="panel__en">The Dew, Before Sunrise</p>
+            <p class="panel__copy">해가 뜨기 전, 이슬이 마르기 전에 딴 배만이 향을 잃지 않습니다. 4월의 꽃에서 9월의 열매까지, 150일의 날씨를 함께 기억합니다.</p>
+            <p class="panel__meta">05:20 — 수확 시작</p>
+          </div>
+          <div class="panel__media">
+            <img src="assets/orchard-mist.webp" srcset="assets/orchard-mist-800.webp 800w, assets/orchard-mist.webp 1500w" sizes="(max-width: 1099px) 100vw, 34vw" alt="안개 낀 새벽의 배 과수원" loading="lazy" decoding="async" width="1500" height="844">
+          </div>
+        </article>
+
+        <article class="panel" data-tone="1">
+          <div class="panel__body">
+            <p class="panel__phase"><b>05:20</b> 서리</p>
+            <p class="panel__no">02</p>
+            <h3 class="panel__title">손끝의<br>선별</h3>
+            <p class="panel__en">Sorted by Hand</p>
+            <p class="panel__copy">기계는 크기만 봅니다. 우리는 무게를 들어 보고, 껍질을 쓰다듬고, 향을 맡습니다. 오늘의 기준에 들지 못한 배는 내일의 배숙이 됩니다.</p>
+            <p class="panel__meta">12.5°Bx — 당도 기준</p>
+          </div>
+          <div class="panel__media">
+            <img src="assets/prod-tea.webp" srcset="assets/prod-tea-600.webp 600w, assets/prod-tea.webp 1000w" sizes="(max-width: 1099px) 100vw, 34vw" alt="손으로 고른 배와 백차" loading="lazy" decoding="async" width="1000" height="1250">
+          </div>
+        </article>
+
+        <article class="panel" data-tone="2">
+          <div class="panel__body">
+            <p class="panel__phase"><b>07:10</b> 황금빛</p>
+            <p class="panel__no">03</p>
+            <h3 class="panel__title">천천히<br>식히는 시간</h3>
+            <p class="panel__en">The Slow Chill</p>
+            <p class="panel__copy">영하 1도의 저장고에서 21일. 전분이 천천히 당으로 바뀌며 배 본연의 맑은 단맛이 완성됩니다. 서두르지 않은 시간만이 남는 향을 만듭니다.</p>
+            <p class="panel__meta">21 Days — 저온 숙성</p>
+          </div>
+          <div class="panel__media">
+            <img src="assets/prod-baesuk.webp" srcset="assets/prod-baesuk-600.webp 600w, assets/prod-baesuk.webp 1000w" sizes="(max-width: 1099px) 100vw, 34vw" alt="천천히 숙성된 금빛 배숙" loading="lazy" decoding="async" width="1000" height="1250">
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="harvest__foot">
+        <span class="harvest__hint">Scroll</span>
+        <div class="harvest__bar"><span id="harvestBar"></span></div>
+        <span class="harvest__hint">01 — 03</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- collection -->
+  <section class="collection theme-0" id="collection" data-nav="dark" aria-labelledby="collectionTitle">
+    <div class="wrap">
+      <div class="collection__head">
+        <div>
+          <span class="label">03 — 컬렉션</span>
+          <h2 id="collectionTitle">계절을 담은 세 병</h2>
+        </div>
+        <p class="collection__count"><b id="collCount">01</b> / 03</p>
+      </div>
+
+      <div class="collection__stage" id="collStage">
+        <article class="pane is-active" data-index="0">
+          <div class="pane__body">
+            <p class="pane__no">No. 01</p>
+            <h3 class="pane__name">첫서리 배 에이드</h3>
+            <p class="pane__en">First Frost Pear Ade</p>
+            <p class="pane__desc">가장 먼저 딴 배를 착즙해 48시간 저온 숙성한 스파클링 에이드. 탄산은 최소로, 배의 맑은 목넘김은 최대로.</p>
+            <ul class="pane__notes">
+              <li>서리 내린 배의 청량함</li>
+              <li>은은한 아카시아 꿀의 향</li>
+              <li>마지막에 남는 산뜻한 여운</li>
+            </ul>
+            <dl class="pane__taste">
+              <div class="taste"><dt>당도</dt><dd><span class="bars" data-level="4"></span></dd></div>
+              <div class="taste"><dt>산미</dt><dd><span class="bars" data-level="3"></span></dd></div>
+              <div class="taste"><dt>여운</dt><dd><span class="bars" data-level="3"></span></dd></div>
+            </dl>
+            <p class="pane__meta"><span>750 ml</span><span>·</span><span>₩ 18,000</span></p>
+            <div class="pane__ask"><button class="btn" type="button" data-open-modal data-product="첫서리 배 에이드" data-magnet><span>이 병 문의하기</span></button></div>
+          </div>
+          <figure class="pane__media" data-cursor="01">
+            <img src="assets/prod-aide.webp" srcset="assets/prod-aide-600.webp 600w, assets/prod-aide.webp 1000w" sizes="(max-width: 1099px) 100vw, 40vw" alt="유리병에 담긴 첫서리 배 에이드" width="1000" height="1250" loading="lazy" decoding="async">
+            <span class="pane__sheen" aria-hidden="true"></span>
+            <figcaption class="pane__cap">Fig. 02 — First Frost</figcaption>
+          </figure>
+        </article>
+
+        <article class="pane" data-index="1">
+          <div class="pane__body">
+            <p class="pane__no">No. 02</p>
+            <h3 class="pane__name">청연 백차 블렌드</h3>
+            <p class="pane__en">Cheongyeon White Tea Blend</p>
+            <p class="pane__desc">봄에 딴 어린 찻잎과 말린 배 껍질을 함께 덖어 만든 블렌드. 물의 온도에 따라 향이 세 번 달라집니다.</p>
+            <ul class="pane__notes">
+              <li>햇볕에 말린 백차의 부드러움</li>
+              <li>배 껍질의 은은한 향</li>
+              <li>따뜻할수록 깊어지는 단맛</li>
+            </ul>
+            <dl class="pane__taste">
+              <div class="taste"><dt>당도</dt><dd><span class="bars" data-level="3"></span></dd></div>
+              <div class="taste"><dt>산미</dt><dd><span class="bars" data-level="2"></span></dd></div>
+              <div class="taste"><dt>여운</dt><dd><span class="bars" data-level="5"></span></dd></div>
+            </dl>
+            <p class="pane__meta"><span>40 g</span><span>·</span><span>₩ 26,000</span></p>
+            <div class="pane__ask"><button class="btn" type="button" data-open-modal data-product="청연 백차 블렌드" data-magnet><span>이 병 문의하기</span></button></div>
+          </div>
+          <figure class="pane__media" data-cursor="02">
+            <img src="assets/prod-tea.webp" srcset="assets/prod-tea-600.webp 600w, assets/prod-tea.webp 1000w" sizes="(max-width: 1099px) 100vw, 40vw" alt="흰 찻잔에 담긴 청연 백차 블렌드" width="1000" height="1250" loading="lazy" decoding="async">
+            <span class="pane__sheen" aria-hidden="true"></span>
+            <figcaption class="pane__cap">Fig. 03 — White Tea</figcaption>
+          </figure>
+        </article>
+
+        <article class="pane" data-index="2">
+          <div class="pane__body">
+            <p class="pane__no">No. 03</p>
+            <h3 class="pane__name">금빛 배숙 리저브</h3>
+            <p class="pane__en">Golden Poached Pear Reserve</p>
+            <p class="pane__desc">꿀과 생강, 통후추 한 알과 함께 여섯 시간. 배가 스스로 빛을 내는 순간에 불을 끕니다.</p>
+            <ul class="pane__notes">
+              <li>꿀과 생강의 따뜻한 온도</li>
+              <li>통후추 한 알의 잔향</li>
+              <li>식어도 남는 깊은 단맛</li>
+            </ul>
+            <dl class="pane__taste">
+              <div class="taste"><dt>당도</dt><dd><span class="bars" data-level="5"></span></dd></div>
+              <div class="taste"><dt>산미</dt><dd><span class="bars" data-level="2"></span></dd></div>
+              <div class="taste"><dt>여운</dt><dd><span class="bars" data-level="4"></span></dd></div>
+            </dl>
+            <p class="pane__meta"><span>500 g</span><span>·</span><span>₩ 32,000</span></p>
+            <div class="pane__ask"><button class="btn" type="button" data-open-modal data-product="금빛 배숙 리저브" data-magnet><span>이 병 문의하기</span></button></div>
+          </div>
+          <figure class="pane__media" data-cursor="03">
+            <img src="assets/prod-baesuk.webp" srcset="assets/prod-baesuk-600.webp 600w, assets/prod-baesuk.webp 1000w" sizes="(max-width: 1099px) 100vw, 40vw" alt="유리병에 담긴 금빛 배숙 리저브" width="1000" height="1250" loading="lazy" decoding="async">
+            <span class="pane__sheen" aria-hidden="true"></span>
+            <figcaption class="pane__cap">Fig. 04 — Reserve</figcaption>
+          </figure>
+        </article>
+      </div>
+
+      <div class="collection__ctrls">
+        <div class="collection__tabs" role="tablist" aria-label="컬렉션 선택">
+          <button class="tab" type="button" role="tab" aria-selected="true" data-goto="0"><b>01</b> 첫서리 배 에이드</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-goto="1"><b>02</b> 청연 백차 블렌드</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-goto="2"><b>03</b> 금빛 배숙 리저브</button>
+        </div>
+        <div class="collection__arrows">
+          <button class="arrow" type="button" id="collPrev" aria-label="이전 컬렉션" data-magnet>
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M9 1L3 7l6 6"/></svg>
+          </button>
+          <button class="arrow" type="button" id="collNext" aria-label="다음 컬렉션" data-magnet>
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 1l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- quote -->
+  <section class="quote" data-nav="light" aria-label="청연의 문장">
+    <div class="quote__bg" aria-hidden="true">
+      <img src="assets/orchard-mist.webp" srcset="assets/orchard-mist-800.webp 800w, assets/orchard-mist.webp 1500w" sizes="100vw" alt="" width="1500" height="844" loading="lazy" decoding="async">
+    </div>
+    <canvas class="fx fx--quote" id="quoteFx" data-fx="moon" aria-hidden="true"></canvas>
+    <div class="quote__inner">
+      <p class="quote__mark" aria-hidden="true">“</p>
+      <blockquote data-lines>
+        <span class="line"><span data-split>배는 익는 것이 아니라,</span></span>
+        <span class="line"><span data-split>기다림이 <em class="em">익는</em> 것이다.</span></span>
+      </blockquote>
+      <p class="quote__en" data-split="words">The pear does not ripen — the waiting does.</p>
+      <p class="quote__by">청연 아틀리에 노트, 2026</p>
+    </div>
+  </section>
+
+  <!-- visit -->
+  <section class="visit" id="visit" data-nav="dark" aria-labelledby="visitTitle">
+    <div class="wrap">
+      <div class="visit__grid">
+        <div class="visit__copy-wrap">
+          <span class="label">04 — 방문</span>
+          <h2 id="visitTitle" data-lines>
+            <span class="line"><span data-split>아틀리에에서,</span></span>
+            <span class="line"><span data-split>한 잔의 계절</span></span>
+          </h2>
+          <p class="visit__copy" data-reveal>
+            청연의 시음은 예약제로 진행됩니다. 세 가지 컬렉션을 계절의 순서대로 맛보고,
+            배가 익어가는 과정을 이야기로 듣는 약 한 시간. 서두르지 않아도 괜찮은 자리입니다.
+          </p>
+        </div>
+
+        <div class="visit__card" data-reveal>
+          <dl class="visit__rows">
+            <div class="visit__row"><dt>운영</dt><dd>화 — 토 · 11:00 — 19:00</dd></div>
+            <div class="visit__row"><dt>휴무</dt><dd>일요일 · 월요일</dd></div>
+            <div class="visit__row"><dt>소요</dt><dd>약 60분</dd></div>
+            <div class="visit__row"><dt>인원</dt><dd>2 — 6인</dd></div>
+            <div class="visit__row"><dt>예약</dt><dd>방문 3일 전까지</dd></div>
+          </dl>
+          <button class="btn" type="button" data-open-modal data-cursor="예약" data-magnet><span>예약 문의하기</span></button>
+          <p class="visit__note">예약이 확정되면 방문 안내를 따로 보내드립니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- footer -->
+<footer class="footer" data-nav="light">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <p class="footer__wordmark">靑緣</p>
+        <p class="footer__sub">Cheongyeon — Korean Pear Atelier</p>
+      </div>
+      <p class="footer__tag">푸른 하늘 아래, 가장 맑은 배</p>
+    </div>
+
+    <div class="footer__cols">
+      <div class="footer__col">
+        <h3>Atelier</h3>
+        <ul>
+          <li><a href="#atelier">아틀리에 이야기</a></li>
+          <li><a href="#harvest">수확의 기록</a></li>
+          <li><a href="#visit">방문 예약</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h3>Collection</h3>
+        <ul>
+          <li><button type="button" data-goto-tab="0">첫서리 배 에이드</button></li>
+          <li><button type="button" data-goto-tab="1">청연 백차 블렌드</button></li>
+          <li><button type="button" data-goto-tab="2">금빛 배숙 리저브</button></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h3>Contact</h3>
+        <ul>
+          <li><button type="button" data-open-modal>예약 · 문의</button></li>
+          <li><button type="button" data-open-modal data-product="선물 포장">선물 포장 문의</button></li>
+          <li><button type="button" data-open-modal data-product="도매 · 제휴">도매 · 제휴 문의</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© 2026 Cheongyeon Atelier. All rights reserved.</span>
+      <span>본 사이트는 가상의 브랜드를 위해 제작된 컨셉 웹사이트입니다.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- modal -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+  <div class="modal__backdrop" data-close-modal></div>
+  <div class="modal__panel">
+    <button class="modal__close" type="button" data-close-modal aria-label="닫기">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M2 2l12 12M14 2L2 14"/></svg>
+    </button>
+
+    <div class="modal__form-wrap">
+      <p class="modal__eyebrow">Reservation &amp; Inquiry</p>
+      <h3 id="modalTitle">예약 · 문의</h3>
+      <p class="modal__sub">남겨 주시면 확인 후 순서대로 연락드립니다. 방문을 서두르지 않아도 괜찮습니다.</p>
+
+      <form class="form" id="inquiryForm" novalidate>
+        <div class="form__row form__row--2">
+          <div class="form__field">
+            <label for="fName">성함</label>
+            <input id="fName" name="name" type="text" autocomplete="name" placeholder="홍길동" required>
+          </div>
+          <div class="form__field">
+            <label for="fPhone">연락처</label>
+            <input id="fPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" required>
+          </div>
+        </div>
+        <div class="form__row form__row--2">
+          <div class="form__field">
+            <label for="fDate">희망일</label>
+            <input id="fDate" name="date" type="date">
+          </div>
+          <div class="form__field">
+            <label for="fPeople">인원</label>
+            <select id="fPeople" name="people">
+              <option value="2인">2인</option>
+              <option value="3인">3인</option>
+              <option value="4인">4인</option>
+              <option value="5인">5인</option>
+              <option value="6인">6인</option>
+              <option value="6인 이상">6인 이상</option>
+            </select>
+          </div>
+        </div>
+        <div class="form__row">
+          <div class="form__field">
+            <label for="fMessage">문의 내용</label>
+            <textarea id="fMessage" name="message" placeholder="궁금하신 점을 적어 주세요."></textarea>
+          </div>
+        </div>
+        <button class="form__submit" type="submit">문의 보내기</button>
+        <p class="form__fine">보내신 내용은 예약 안내 목적으로만 사용됩니다.</p>
+      </form>
+    </div>
+
+    <div class="modal__done" id="modalDone">
+      <div class="modal__check" aria-hidden="true">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 10.5l4.5 4.5L17 5"/></svg>
+      </div>
+      <h4>문의가 접수되었습니다</h4>
+      <p>남겨 주신 연락처로 확인 후 연락드릴게요.<br>조금만 기다려 주세요.</p>
+      <button class="btn" type="button" data-close-modal><span>닫기</span></button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
