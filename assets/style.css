@@ -2237,7 +2237,7 @@ figure {
   }
 
   .hero__shade {
-    background: linear-gradient(180deg, rgba(5, 18, 44, 0.5) 0%, rgba(5, 18, 44, 0) 28%, rgba(5, 18, 44, 0.3) 52%, rgba(5, 18, 44, 0.9) 100%);
+    background: linear-gradient(180deg, rgba(5, 18, 44, 0.25) 0%, rgba(5, 18, 44, 0) 28%, rgba(5, 18, 44, 0.15) 55%, rgba(5, 18, 44, 0.72) 100%);
   }
 
   .hero__inner {
@@ -2614,7 +2614,7 @@ h3,
 /* ---------- hero : cinematic arch frame ---------- */
 
 .hero {
-  background: var(--cream);
+  background: #0e3a6e;
 }
 
 .hero__frame {
