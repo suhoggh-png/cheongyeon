@@ -2625,18 +2625,13 @@ h3,
   overflow: hidden;
   border-radius: 0;
   background: var(--navy);
-  transform: translateZ(0);
-  contain: paint;
 }
 
 .hero__media {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 106vw;
-  height: 106vh;
-  height: 106svh;
-  transform: translate(-50%, -50%);
+  inset: -3%;
+  width: 106%;
+  height: 106%;
   z-index: 0;
 }
 
@@ -3384,10 +3379,6 @@ p.quote__en.split {
 
   .hero__media img {
     will-change: auto;
-  }
-
-  .hero__frame {
-    contain: layout paint style;
   }
 
   /* collection card: flat image box — no 3D, no 70px shadow, no blend sheen */
