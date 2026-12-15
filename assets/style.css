@@ -3376,6 +3376,11 @@ p.quote__en.split {
 
 /* phones / touch: strip every expensive composite */
 @media (max-width: 1099px), (pointer: coarse) {
+  body::after,
+  .fx {
+    display: none !important;
+  }
+
   /* canvases are no longer permanently promoted layers */
   .fx {
     will-change: auto;
