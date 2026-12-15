@@ -749,7 +749,6 @@ html.has-cursor select {
   object-fit: cover;
   object-position: 62% 50%;
   transform: scale(1.06);
-  will-change: transform;
 }
 
 figure {
@@ -2624,7 +2623,7 @@ h3,
   z-index: 0;
   overflow: hidden;
   border-radius: 0;
-  background: var(--navy);
+  background: transparent;
 }
 
 .hero__media {
@@ -2632,11 +2631,11 @@ h3,
   inset: -3%;
   width: 106%;
   height: 106%;
-  z-index: 0;
+  z-index: 1;
 }
 
 .hero__shade {
-  z-index: 1;
+  z-index: 2;
 }
 
 .fx {
@@ -2647,7 +2646,7 @@ h3,
   height: 100vh;
   height: 100svh;
   transform: translate(-50%, -50%);
-  z-index: 2;
+  z-index: 3;
   pointer-events: none;
   will-change: opacity;
 }
