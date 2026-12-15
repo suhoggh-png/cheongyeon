@@ -2230,6 +2230,11 @@ figure {
 
   .hero {
     min-height: 560px;
+    background: #0e3a6e url("hero-orchard.jpg") 66% 50% / cover no-repeat;
+  }
+
+  .hero__media {
+    display: none;
   }
 
   .hero__media img {
@@ -2614,7 +2619,7 @@ h3,
 /* ---------- hero : cinematic arch frame ---------- */
 
 .hero {
-  background: #0e3a6e;
+  background: #0e3a6e url("hero-orchard.jpg") 66% 50% / cover no-repeat;
 }
 
 .hero__frame {
